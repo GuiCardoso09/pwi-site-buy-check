@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+.uppercase { text-transform: uppercase; }
+
+/* Menu Superior */
+.navbar {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 15px 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand { font-size: 1.3rem; font-weight: 700; }
+.navbar-menu { display: flex; gap: 15px; }
+
+.nav-link {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+.nav-link:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+.btn-logout {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Modificações Monotela */
+.container-tela {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    padding: 40px 20px;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.login-wrapper { align-items: center; justify-content: center; }
+.main-container-full { justify-content: center; align-items: start; }
+.max-width-center { width: 100%; max-width: 550px; }
+
+/* Seção Vitrine Larga */
+.largura-total { width: 100%; max-width: 1400px; margin: 0 auto; }
+
+.header-vitrine {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filtros-categoria {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-filtro {
+    background-color: #e2e8f0;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-filtro.ativo, .btn-filtro:hover {
+    background-color: #2563eb;
+    color: white;
+}
+
+.wrapper-busca { width: 100%; max-width: 350px; margin-bottom: 0; }
+
+.grade-produtos-larga {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1100px) { .grade-produtos-larga { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .grade-produtos-larga { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .grade-produtos-larga { grid-template-columns: 1fr; } }
+
+/* Cards Base */
+.login-card {
+    background: white; max-width: 400px; width: 100%; padding: 30px;
+    border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;
+}
+.login-titulo { text-align: center; margin-bottom: 20px; color: #1e3a8a; }
+
+.painel { background: white; border-radius: 12px; padding: 30px; border: 1px solid #cbd5e1; }
+.painel-titulo { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+
+.painel-cadastro { background-color: #eff6ff; border-color: #bfdbfe; }
+.painel-compra { background-color: #dbeafe; border-color: #93c5fd; }
+
+/* Formulários */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #475569; }
+
+.input-field { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; outline: none; }
+.input-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+.foto-placeholder {
+    margin-top: 20px; border: 2px dashed #93c5fd; background: white;
+    padding: 20px; border-radius: 8px; text-align: center; font-size: 0.8rem; color: #64748b;
+}
+.nota-info { background: #eff6ff; padding: 12px; border-radius: 6px; font-size: 0.75rem; color: #1e3a8a; margin-top: 15px; border: 1px solid #bfdbfe; }
+
+/* Cards de Produtos da Vitrine */
+.card-produto {
+    background: #ffffff; border: 1px solid #e2e8f0; padding: 16px;
+    border-radius: 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s;
+}
+.card-produto:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+.produto-img-box {
+    width: 100%; height: 150px; border-radius: 8px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 12px; background: #f8fafc;
+}
+.produto-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.produto-nome { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: #1e293b; text-align: left; height: 38px; overflow: hidden; }
+.produto-preco { color: #059669; font-weight: 700; font-size: 1rem; margin-bottom: 12px; text-align: left; }
+
+/* Carrinho e Checkout */
+.lista-carrinho { max-height: 250px; overflow-y: auto; margin-bottom: 20px; }
+.item-carrinho {
+    display: flex; justify-content: space-between; background: white;
+    padding: 10px 15px; border-radius: 6px; border: 1px solid #bfdbfe; margin-bottom: 10px; font-size: 0.85rem;
+}
+
+.bloco-total { background: #bfdbfe; color: #1e3a8a; font-weight: 700; padding: 10px; border-radius: 6px; display: flex; justify-content: space-between; margin: 12px 0; }
+.bloco-final { background: #d1fae5; color: #065f46; font-weight: 700; padding: 10px; border-radius: 6px; display: flex; justify-content: space-between; margin-top: 12px; border: 1px solid #a7f3d0; }
+.input-frete { width: 70px; text-align: right; padding: 4px; border: 1px solid #93c5fd; border-radius: 4px; }
+
+/* Botões Mecânicos */
+.btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+.btn-login { background: #2563eb; color: white; }
+.btn-vitrine { background: #2563eb; color: white; padding: 8px; font-size: 0.8rem; border-radius: 6px; transition: background 0.2s; }
+.btn-vitrine:hover { background: #1d4ed8; }
+
+.checkout-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+.btn-comprar { background: #059669; color: white; }
+.btn-cancelar { background: #ef4444; color: white; }
+
+footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 20px; font-size: 0.8rem; margin-top: auto; }
